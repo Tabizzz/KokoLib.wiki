@@ -86,3 +86,4 @@ internal class NpcMover : ModHandler<INpcMover>, INpcMover
 ```
 
 ## Notes
+The library is under development and I plan to implement some features such as being able to mark a handler so that it only runs on the server, preventing its execution on clients, also currently you cannot use any type as a parameter of your handler methods, it must be a type supported, you can see [all supported types here](https://github.com/Tabizzz/KokoLib/blob/54847ae89e0407f45b5499796ba990cc80316fc6/TypeEmitter.cs#L10), i plan to add more types.
