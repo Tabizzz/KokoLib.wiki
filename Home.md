@@ -85,5 +85,8 @@ internal class NpcMover : ModHandler<INpcMover>, INpcMover
 }
 ```
 
+## Supported types
+You cannot use any type as a parameter of a handler, it must be a supported type, you can see the [supported types here](https://github.com/Tabizzz/KokoLib/tree/master/Emitters) or add support for your own types by seeing the [Emitters guide](https://github.com/Tabizzz/KokoLib/wiki/Emitters).
+
 ## Notes
-The library is under development and I plan to implement some features such as being able to mark a handler so that it only runs on the server, preventing its execution on clients, also currently you cannot use any type as a parameter of your handler methods, it must be a type supported, you can see [all supported types here](https://github.com/Tabizzz/KokoLib/blob/master/Emitters/PrimitiveEmitters.cs), i plan to add more types.
+The library is under development and I plan to implement some features such as being able to mark a handler so that it only runs on the server, preventing its execution on clients.
