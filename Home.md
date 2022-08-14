@@ -12,7 +12,7 @@ To create a handler you must create an interface that will contain the methods t
 ```cs
 public interface INpcMover
 {
-    void Move(int who, float x, float y);
+    void Move(NPC n, Vector2 vector2);
 }
 ```
 Keep in mind that in an interface you can have more than one method, and that you can have several interfaces that you will use to create handlers.
@@ -23,7 +23,7 @@ internal class NpcMover : ModHandler<INpcMover>, INpcMover
 {
     public override INpcMover Handler => this;
 	
-    public void Move(int who, float x, float y)
+    public void Move(NPC n, Vector2 vector2)
     {
     }
 }
@@ -45,16 +45,11 @@ Receiving a packet is done! The implementation we created above is the one used 
 
 Let's create a body in our implementation to make it clearer how to work:
 ```cs
-public void Move(int who, float x, float y)
+public void Move(NPC n, Vector2 vector2)
 {
-	if(Main.netMode == NetmodeID.Server || Main.netMode == NetmodeID.SinglePlayer)
-	{
-		Main.npc[who].position = new Vector2(x, y);
-	}
-	else
-	{
-		Net<INpcMover>.Proxy.Move(who, x, y);
-	}
+	n.position = vector2;
+	if(Main.netMode == NetmodeID.Server)
+		Net<INpcMover>.Proxy.Move(n, vector2);
 }
 ```
 Our implementation will move the npc if we are on the server or singleplayer, if we are on a client then we run it on the server.
@@ -65,22 +60,17 @@ Here is all the code you can use as an example to create Handlers:
 ```cs
 public interface INpcMover
 {
-	void Move(int who, float x, float y);
+	void Move(NPC n, Vector2 vector2);
 }
 internal class NpcMover : ModHandler<INpcMover>, INpcMover
 {
 	public override INpcMover Handler => this;
 
-	public void Move(int who, float x, float y)
+	public void Move(NPC n, Vector2 vector2)
 	{
-		if (Main.netMode == NetmodeID.Server || Main.netMode == NetmodeID.SinglePlayer)
-		{
-			Main.npc[who].position = new Vector2(x, y);
-		}
-		else
-		{
-			Net<INpcMover>.Proxy.Move(who, x, y);
-		}
+		n.position = vector2;
+		if(Main.netMode == NetmodeID.Server)
+			Net<INpcMover>.Proxy.Move(n, vector2);
 	}
 }
 ```
